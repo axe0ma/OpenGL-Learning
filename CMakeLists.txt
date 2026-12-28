@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 4.4.0)
 project(test)
 
 set( CMAKE_EXPORT_COMPILE_COMMANDS ON )
+set( CMAKE_CXX_STANDARD 26 )
+
 
 add_executable( ${PROJECT_NAME}
     src/main.cpp
