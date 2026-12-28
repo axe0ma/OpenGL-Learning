@@ -1,9 +1,18 @@
 cmake_minimum_required(VERSION 4.4.0)
 project(test)
 
+set( CMAKE_EXPORT_COMPILE_COMMANDS ON )
+
 add_executable( ${PROJECT_NAME}
     src/main.cpp
+    src/glad.c
 )
 
-#for std::println on windows with g++
-target_link_libraries(${PROJECT_NAME} PRIVATE "-lstdc++exp" )
+include_directories( include/ )
+link_directories( lib/ )
+
+target_link_libraries(${PROJECT_NAME} 
+    PRIVATE "-lopengl32"
+    "-lglfw3"
+     "-lstdc++exp" #for std::println on windows with g++
+)
